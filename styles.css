@@ -1,0 +1,139 @@
+/* --- styles.css --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+:root {
+    --bg-dark: #050505;
+    --bg-panel: #0f0f0f;
+    --text-main: #EAEAEA;
+    --text-muted: #888;
+    --gold: #D4AF37;
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1); /* La curva de animación de Apple */
+}
+
+/* --- BASE & RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; /* Ocultamos cursor nativo para usar el custom */ }
+
+html { scroll-behavior: smooth; }
+body { 
+    background-color: var(--bg-dark); 
+    color: var(--text-main); 
+    font-family: 'Montserrat', sans-serif; 
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Textura de Ruido (Cinematográfico) */
+body::after {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { width: 100%; display: block; }
+
+/* --- CURSOR PERSONALIZADO (Círculo Magnético) --- */
+.cursor-dot, .cursor-outline {
+    position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+    border-radius: 50%; z-index: 10000; pointer-events: none;
+}
+.cursor-dot { width: 6px; height: 6px; background: var(--gold); }
+.cursor-outline {
+    width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+/* --- TIPOGRAFÍA FLUIDA --- */
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+.headline-xl { 
+    font-size: clamp(3rem, 8vw, 8rem); /* Escala gigante pero responsive */
+    line-height: 0.9; letter-spacing: -2px; text-transform: uppercase;
+}
+.headline-lg { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1rem; }
+.subtitle { 
+    font-family: 'Montserrat'; font-size: 0.75rem; text-transform: uppercase; 
+    letter-spacing: 4px; color: var(--gold); margin-bottom: 1.5rem; display: block;
+}
+
+/* --- NAVBAR GLASSMORPHISM --- */
+header {
+    position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    z-index: 1000; mix-blend-mode: difference; color: white;
+    transition: padding 0.4s var(--ease-out-expo);
+}
+header.scrolled { padding: 1rem 5%; background: rgba(5,5,5,0.8); backdrop-filter: blur(10px); mix-blend-mode: normal; }
+
+.logo { font-family: 'Cormorant Garamond'; font-size: 2rem; font-weight: 600; letter-spacing: 1px; }
+
+.nav-menu { display: flex; gap: 3rem; }
+.nav-link { 
+    position: relative; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; 
+    padding: 5px 0; opacity: 0.7; transition: opacity 0.3s;
+}
+.nav-link:hover, .nav-link.active { opacity: 1; }
+.nav-link::before {
+    content: ''; position: absolute; top: 50%; left: -15px; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%; transform: translateY(-50%) scale(0);
+    transition: transform 0.3s var(--ease-out-expo);
+}
+.nav-link.active::before { transform: translateY(-50%) scale(1); }
+
+/* --- IMAGEN CON EFECTO "CORTINA" --- */
+.reveal-img { position: relative; overflow: hidden; }
+.reveal-img img { transform: scale(1.2); transition: transform 1.5s var(--ease-out-expo); }
+.reveal-img::after {
+    content: ''; position: absolute; inset: 0; background: var(--bg-dark);
+    transform: scaleY(1); transform-origin: bottom; transition: transform 1s 0.2s var(--ease-out-expo);
+    z-index: 2;
+}
+.reveal-img.active::after { transform: scaleY(0); } /* La cortina se abre */
+.reveal-img.active img { transform: scale(1); } /* La imagen hace zoom out */
+
+/* --- BOTONES --- */
+.btn-magnetic {
+    display: inline-block; padding: 1.2rem 3rem; border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px;
+    position: relative; overflow: hidden; transition: all 0.4s;
+}
+.btn-magnetic::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--gold); transform: scaleX(0); transform-origin: right;
+    transition: transform 0.5s var(--ease-out-expo); z-index: -1;
+}
+.btn-magnetic:hover { color: #000; border-color: var(--gold); }
+.btn-magnetic:hover::before { transform: scaleX(1); transform-origin: left; }
+
+/* --- SECCIONES --- */
+.hero { height: 100vh; display: flex; align-items: center; padding: 0 5%; position: relative; }
+.hero-bg { position: absolute; right: 0; top: 0; width: 50%; height: 100%; object-fit: cover; opacity: 0.6; filter: grayscale(30%); }
+
+.container { max-width: 1600px; margin: 0 auto; padding: 8rem 5%; }
+
+/* Layout Asimétrico */
+.split-layout { display: flex; gap: 10%; margin-bottom: 10rem; align-items: center; }
+.split-layout.reverse { flex-direction: row-reverse; }
+.split-text { width: 40%; }
+.split-img { width: 50%; height: 70vh; }
+
+/* Grid de Productos */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 4rem 2rem; }
+.product-card { group; position: relative; }
+.product-img-wrap { height: 450px; overflow: hidden; margin-bottom: 1.5rem; }
+.product-meta { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+.price { color: var(--gold); font-family: 'Cormorant Garamond'; font-size: 1.5rem; }
+
+/* Footer */
+footer { border-top: 1px solid #222; padding: 5rem 5%; display: flex; justify-content: space-between; color: #555; font-size: 0.8rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .cursor-dot, .cursor-outline { display: none; } /* Desactiva cursor en móvil */
+    * { cursor: auto; }
+    .split-layout { flex-direction: column; gap: 4rem; }
+    .split-text, .split-img { width: 100%; }
+    .split-img { height: 50vh; }
+    .hero-bg { width: 100%; opacity: 0.3; }
+    .nav-menu { display: none; } /* Simplificado */
+}

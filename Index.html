@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | High End Floristry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- CURSOR ELEMENTS -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header>
+        <div class="logo">LUMIÈRE</div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Journal</a></li>
+                <li><a href="catalogo.html" class="nav-link">Colección</a></li>
+                <li><a href="servicios.html" class="nav-link">Atelier</a></li>
+                <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO: IMPACTO VISUAL -->
+    <section class="hero">
+        <div class="hero-content" style="position: relative; z-index: 2; width: 100%;">
+            <span class="subtitle">Est. 2025 — Paris / Bogotá</span>
+            <h1 class="headline-xl">Naturaleza<br>Escultórica</h1>
+            <div style="margin-top: 3rem;">
+                <a href="catalogo.html" class="btn-magnetic">Ver Colección</a>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?w=1600" class="hero-bg" alt="Fondo">
+    </section>
+
+    <div class="container">
+        
+        <!-- SECCIÓN 1: FILOSOFÍA (Layout Asimétrico) -->
+        <div class="split-layout">
+            <div class="split-text">
+                <span class="subtitle">Manifiesto</span>
+                <h2 class="headline-lg">Más allá de lo efímero.</h2>
+                <p style="line-height: 1.8; color: #aaa; margin-bottom: 2rem;">
+                    No vendemos flores, curamos emociones. Nuestra filosofía se basa en el "lujo silencioso", 
+                    donde cada tallo, cada textura y cada espacio negativo cuenta una historia de elegancia atemporal.
+                </p>
+                <a href="nosotros.html" style="border-bottom: 1px solid var(--gold); padding-bottom: 5px; color: var(--gold);">Leer Historia</a>
+            </div>
+            <div class="split-img reveal-img">
+                <img src="https://images.unsplash.com/photo-1494452867994-729dfc0ee40b?w=800" alt="Filosofía">
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: PRODUCTOS (Grid Editorial) -->
+        <div style="margin-bottom: 4rem; text-align: center;">
+            <span class="subtitle">Curaduría Mensual</span>
+            <h2 class="headline-lg">Favoritos del Atelier</h2>
+        </div>
+
+        <div class="product-grid">
+            <!-- Item 1 -->
+            <div class="product-card">
+                <div class="product-img-wrap reveal-img">
+                    <img src="https://images.unsplash.com/photo-1563241527-94663303d8e3?w=800" alt="Ramo">
+                </div>
+                <div class="product-meta">
+                    <div>
+                        <h3 style="font-size: 1.5rem;">Mocha Vintage</h3>
+                        <span style="color: #666; font-size: 0.8rem; text-transform: uppercase;">Rosas Importadas</span>
+                    </div>
+                    <span class="price">$145</span>
+                </div>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="product-card" style="margin-top: 4rem;"> <!-- Efecto Desplazado (Asimetría) -->
+                <div class="product-img-wrap reveal-img">
+                    <img src="https://images.unsplash.com/photo-1592483648228-b35146a4330c?w=800" alt="Orquídea">
+                </div>
+                <div class="product-meta">
+                    <div>
+                        <h3 style="font-size: 1.5rem;">Black Orchid</h3>
+                        <span style="color: #666; font-size: 0.8rem; text-transform: uppercase;">Cerámica Negra</span>
+                    </div>
+                    <span class="price">$220</span>
+                </div>
+            </div>
+
+             <!-- Item 3 -->
+             <div class="product-card">
+                <div class="product-img-wrap reveal-img">
+                    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=800" alt="Gold">
+                </div>
+                <div class="product-meta">
+                    <div>
+                        <h3 style="font-size: 1.5rem;">Golden Dust</h3>
+                        <span style="color: #666; font-size: 0.8rem; text-transform: uppercase;">Preservado</span>
+                    </div>
+                    <span class="price">$180</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div>&copy; 2025 LUMIÈRE</div>
+        <div style="display: flex; gap: 2rem;">
+            <a href="#">Instagram</a>
+            <a href="#">Pinterest</a>
+            <a href="#">Legal</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
